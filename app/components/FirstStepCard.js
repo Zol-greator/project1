@@ -1,4 +1,4 @@
-export const FirstStepCard = ({ personalInfo, handleOnChange }) => {
+export const FirstStepCard = ({ personalInfo, handleOnChange, errors }) => {
   return (
     <div className="border-solid border-white border-[1px] p-[20px] rounded-2xl">
       <div className="mb-6">
@@ -18,9 +18,11 @@ export const FirstStepCard = ({ personalInfo, handleOnChange }) => {
             placeholder="Бат"
             type="text"
             name="firstname"
-            value={personalInfo?.firstname || ""}
             onChange={handleOnChange}
           />
+          {errors.firstname && (
+            <h1 className="text-red-500 text-xs">{errors.firstname}</h1>
+          )}
         </div>
 
         <div>
@@ -32,9 +34,11 @@ export const FirstStepCard = ({ personalInfo, handleOnChange }) => {
             placeholder="Дорж"
             type="text"
             name="lastName"
-            value={personalInfo?.lastName || ""}
             onChange={handleOnChange}
           />
+          {errors.lastName && (
+            <h1 className="text-red-500 text-xs">{errors.lastName}</h1>
+          )}
         </div>
       </div>
 
@@ -45,9 +49,16 @@ export const FirstStepCard = ({ personalInfo, handleOnChange }) => {
           placeholder="bat@gmail.com"
           type="email"
           name="email"
-          value={personalInfo?.email || ""}
           onChange={handleOnChange}
         />
+        {errors.email && (
+          <h1
+            className="text-red-500 text-xs
+        "
+          >
+            {errors.email}
+          </h1>
+        )}
       </div>
 
       <div className="mb-6">
@@ -57,9 +68,11 @@ export const FirstStepCard = ({ personalInfo, handleOnChange }) => {
           placeholder="99112233"
           type="number"
           name="phoneNumber"
-          value={personalInfo?.phoneNumber || ""}
           onChange={handleOnChange}
         />
+        {errors.phoneNumber && (
+          <h1 className="text-red-500 text-xs">{errors.phoneNumber}</h1>
+        )}
       </div>
     </div>
   );

@@ -20,7 +20,6 @@ export const SecondStepCard = ({ personalInfo, handleOnChange }) => {
             className="w-full h-11 px-3.5 text-sm text-[#111827] placeholder-[#9ca3af] bg-white border border-[#d1d5db] rounded-lg focus:outline-none focus:border-[#349e63]"
             placeholder="18"
             name="age"
-            value={personalInfo?.age || ""}
             onChange={handleOnChange}
           />
         </div>
@@ -33,7 +32,6 @@ export const SecondStepCard = ({ personalInfo, handleOnChange }) => {
             type="text"
             className="w-full h-11 px-3.5 text-sm text-[#111827] placeholder-[#9ca3af] bg-white border border-[#d1d5db] rounded-lg focus:outline-none focus:border-[#349e63]"
             name="city"
-            value={personalInfo?.city || ""}
             onChange={handleOnChange}
           />
         </div>

@@ -13,17 +13,33 @@ const INITIAL_INFO = {
   city: "",
   goal: "",
 };
+const validate = (step, personalInfo) => {
+  const error = {};
+  if (step === 1) {
+    if (!personalInfo.firstname.trim()) error.firstname = "Нэрээ зөв бичнэ үү";
+    if (!personalInfo.lastName.trim()) error.lastName = "Овгоо бүтэн бичнэ үү";
+    if (!personalInfo.email.includes("@")) error.email = "Заавал @ бичнэ үү";
+    if (personalInfo.phoneNumber.length !== 8)
+      error.phoneNumber = "Утасны дугаар заавал 8-н оронтой байх ёстой";
+  }
+  return error;
+};
 
 export default function Page() {
   const [step, setStep] = useState(1);
   const [personalInfo, setPersonalInfo] = useState(INITIAL_INFO);
   const [isFinished, setIsFinished] = useState(false);
+  const [errors, setErrors] = useState({});
 
   const handleOnChange = (event) => {
     const { value, name } = event.target;
     setPersonalInfo((prev) => ({
       ...prev,
       [name]: value,
+    }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
     }));
   };
 
@@ -33,6 +49,9 @@ export default function Page() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const newErrors = validate(step, personalInfo);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
 
     if (step < 3) {
       setStep((prev) => prev + 1);
@@ -40,6 +59,7 @@ export default function Page() {
       setIsFinished(true);
     }
   };
+
   return (
     <main className="mx-auto max-w-md px-4 py-8">
       <h1 className="text-2xl font-bold">🎄 Pinecone-д бүртгүүлэх</h1>
@@ -53,6 +73,7 @@ export default function Page() {
               personalInfo={personalInfo}
               handleOnChange={handleOnChange}
               onGoToStep={(targetStep) => setStep(targetStep)}
+              errors={errors}
             />
 
             {step === 1 && (
